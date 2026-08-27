@@ -1,5 +1,7 @@
 from selenium.webdriver.common.by import By
 
+from data import Data
+
 
 class OrderPageLocators:
     LOGO_SCOOTER = [By.CLASS_NAME, 'Header_LogoScooter__3lsAR']                                     # Локатор логотипа Самокат
@@ -31,3 +33,11 @@ class OrderPageLocators:
             list_color = ['чёрный жемчуг', 
                         'серая безысходность']
             return [By.XPATH, f".//label[text()='{list_color[color]}']/input"]
+
+    def metro_station(station):
+         return [By.XPATH, f".//button/div[contains(text(), {station})]"]
+
+    def date(ddmmyyyy):                                                                             # Метод возвращает локатор выбора даты: дату вводить в формате dd.mm.yyyy
+         lst_date = ddmmyyyy.split('.')
+         month = Data.MONTHS[int(lst_date[1])]
+         return [By.XPATH, f".//div[contains(@aria-label, '{lst_date[0]}') and contains(@aria-label, '{month}') and contains(@aria-label, '{lst_date[2]}')]"]

@@ -1,22 +1,10 @@
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.keys import Keys
-import time
 
 class BasePage:
     def __init__(self, driver):
         self.driver = driver
         self.delay = 10
-
-    # ВЫДЕЛИТЬ ЭЛЕМЕНТ
-    def select_element_by_text(self, locator, text):
-        elm = self.find_element_with_wait(locator)
-        elm.click()
-        elm.send_keys(text)
-        time.sleep(0.5)  # Ожидание появления вариантов
-        elm.send_keys(Keys.ARROW_DOWN)
-        time.sleep(0.2)
-        elm.send_keys(Keys.ENTER)
 
     # НАЙТИ ЭЛЕМЕНТ
     def find_element_with_wait(self, locator):

@@ -4,9 +4,7 @@ from data import Data
 from pages.home_page import HomePage
 from pages.order_page import OrderPage
 
-@pytest.mark.parametrize('position, number', [['header', 0], ['middle', 1]])
-
-
+@pytest.mark.parametrize('position, number', [['header', 0] , ['middle', 1]])
 
 class TestOrderPageLogoScooter:
 
