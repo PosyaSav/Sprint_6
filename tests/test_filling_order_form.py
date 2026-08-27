@@ -18,5 +18,6 @@ class TestOrderPageLogoScooter:
         home_page = HomePage(driver)
         order_page = OrderPage(driver)
         home_page.click_button_order(position)
-        
-        assert order_page.filling_order_form_check_status(*Data.FILLING_ORDER_DATA[number]) == 'Посмотреть статус'
+        status_button_text = order_page.filling_order_form_check_status(*Data.FILLING_ORDER_DATA[number])
+        expected_text = 'Посмотреть статус'
+        assert status_button_text == expected_text
